@@ -3,181 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المرجع الشامل للجودة AQL | Complete AQL Guide</title>
+<title>AQL - المرجع الشامل | Hassan Megahed</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;display:flex;justify-content:center;min-height:100vh;padding:10px}
-.card{max-width:700px;width:100%;background:linear-gradient(180deg,#1e293b,#0f172a);margin:auto;padding:28px;border-radius:22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.badge{background:#facc15;color:#000;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:14px;display:inline-block}
-h1{color:#facc15;font-size:30px;line-height:1.4;margin:15px 0 5px}
-h2{color:#38bdf8;font-size:20px;margin:5px 0}
+:root{--bg:#0f172a;--card:#1e293b;--text:#fff;--sub:#cbd5e1;--box:#0f172a}
+body.light{--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--sub:#475569;--box:#f8fafc}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial;transition:0.3s}
+.top{max-width:650px;margin:10px auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.top button{padding:10px 18px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;background:#facc15;color:#000;font-size:15px}
+.card{max-width:650px;margin:10px auto;background:var(--card);color:var(--text);padding:25px;border-radius:22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+h1{color:#facc15;font-size:26px;line-height:1.5}
+h2{color:#38bdf8;font-size:17px}
 p{font-size:19px;line-height:1.9;text-align:right}
-.en{direction:ltr;text-align:left;color:#cbd5e1;font-size:15px;line-height:1.6;background:#0f172a;padding:12px;border-radius:12px}
-.box{background:#0f172a;border:1px solid #334155;padding:15px;border-radius:14px;text-align:right;margin:12px 0}
-.box b{color:#facc15}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
-th,td{border:1px solid #475569;padding:10px}
-th{background:#facc15;color:#000}
-.btn{padding:15px 28px;border:none;border-radius:14px;font-size:19px;cursor:pointer;margin:6px;font-weight:bold}
+.box{background:var(--box);border:1px solid #64748b;padding:14px;border-radius:12px;text-align:right;margin:10px 0;line-height:1.8}
+button.nav{padding:14px 28px;border:none;border-radius:12px;font-size:18px;margin:5px;font-weight:bold;cursor:pointer}
 .next{background:#22c55e;color:#fff}
 .prev{background:#475569;color:#fff}
-.home{background:#facc15;color:#000}
-.progress{color:#facc15;font-weight:bold;font-size:16px}
-.small{font-size:14px;color:#94a3b8}
-.highlight{color:#22c55e;font-weight:bold}
+.slide{display:none}
+.slide.active{display:block}
 .red{color:#ef4444;font-weight:bold}
-.orange{color:#fb923c;font-weight:bold}
+.green{color:#22c55e;font-weight:bold}
+.sign{border:2px dashed #facc15;padding:18px;border-radius:15px;margin-top:15px}
+.sign b{font-size:24px;color:#facc15}
+.lang-en{display:none}
+body.en .lang-ar{display:none}
+body.en .lang-en{display:block}
+body.en{direction:ltr}
+body.en p, body.en .box{text-align:left}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="progress" id="num"></div>
-<div id="content"></div>
-<div style="margin-top:20px">
-<button class="btn prev" onclick="prev()">⏮ السابق</button>
-<button class="btn next" onclick="next()">التالي ⏭</button>
+<div class="top">
+<button onclick="toggleLang()">عربي / English</button>
+<button onclick="toggleTheme()">☀️ فاتح / داكن 🌙</button>
 </div>
-<button class="btn home" onclick="go(0)">🏠 ابدأ من جديد</button>
-<p class="small">فريق AQL للجودة | AQL Quality Team - صُنع بحب للمفتشين والإنتاج</p>
+<div class="card">
+<div id="num" style="color:#facc15;font-weight:bold"></div>
+
+<div class="slide active">
+<div class="lang-ar"><h1>رسالة ليك قبل ما تبدأ ❤️</h1><h2>A Message For You</h2><p>يا بطل الجودة، انت مش مجرد مفتش واقف على طاولة. انت اللي بتحمي اسم شركتك وبتحمي العميل.<br><br><span class="green">احنا هنا عشان نتعلم صح، مش عشان نغلط حد. كلنا فريق واحد.</span></p></div>
+<div class="lang-en"><h1>A Message For You ❤️</h1><h2>رسالة ليك قبل ما تبدأ</h2><p style="text-align:left">You are not just an inspector. You are the protector of quality and the protector of the customer.<br><br><span class="green">We are here to learn correctly, not to blame anyone. We are one team.</span></p></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>يعني ايه جودة؟</h1><p><b>الجودة = المنتج يعمل اللي العميل متوقعه، كل مرة، من غير عيوب.</b></p><div class="box">مثال: الجاكيت لازم مقاسه مظبوط، خياطته ثابتة، لونه ثابت، زراره مبيتقطعش.</div></div>
+<div class="lang-en"><h1>What is Quality?</h1><p><b>Quality = Product does what customer expects, every time, without defects.</b></p><div class="box">Example: Jacket must have correct size, strong stitching, stable color, button not breaking.</div></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>يعني ايه AQL ؟</h1><p><b>AQL = Acceptable Quality Limit = حد الجودة المقبول</b><br><br>مش بنفحص 100%، بنفحص عينة، والعينة بتحكم على الشحنة كلها.</p></div>
+<div class="lang-en"><h1>What is AQL?</h1><p><b>AQL = Acceptable Quality Limit</b><br><br>We don't inspect 100%. We inspect a sample, and the sample decides for the whole lot.</p></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>انواع العيوب</h1><div class="box"><span class="red">قاتل Critical:</span> خطر على الانسان - ابرة، خامة سامة<br><br><b>كبير Major:</b> العميل مش هيقبله - سوستة بايظة، خياطة مفكوكة<br><br><b>صغير Minor:</b> ملحوظة بسيطة - فتلة، بقعة خفيفة</div></div>
+<div class="lang-en"><h1>Types of Defects</h1><div class="box"><span class="red">Critical:</span> Dangerous - Needle, toxic material<br><br><b>Major:</b> Customer will reject - Broken zipper, loose stitching<br><br><b>Minor:</b> Small note - Loose thread, light stain</div></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>القاعدة الذهبية</h1><p style="text-align:center;font-size:22px"><span class="red">1 عيب قاتل = الشحنة كلها مرفوضة</span><br><br>مفيش تفاوض في القاتل.</p></div>
+<div class="lang-en"><h1>Golden Rule</h1><p style="text-align:center;font-size:22px"><span class="red">1 Critical Defect = Reject Whole Lot</span><br><br>No negotiation on Critical.</p></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>جدولنا المعتمد</h1><div class="box"><span class="red">قاتل Critical = 0</span> - صفر<br><b>كبير Major = 2.5</b> - مسموح 2.5%<br><b>صغير Minor = 4.0</b> - مسموح 4%<br><b>تغليف Packing = 6.5</b> - مسموح 6.5%</div><p>احفظ الجدول ده، ده دستورنا في اي فحص.</p></div>
+<div class="lang-en"><h1>Our Standard Table</h1><div class="box"><span class="red">Critical = 0</span> - Zero<br><b>Major = 2.5</b> - 2.5% allowed<br><b>Minor = 4.0</b> - 4% allowed<br><b>Packing = 6.5</b> - 6.5% allowed</div><p>This table is our rule in every inspection.</p></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>ازاي نسحب العينة؟</h1><p>1. عشوائية<br>2. من الاول والنص والاخر<br>3. من كل اللون والمقاس<br><br>مثال: شحنة 1200 قطعة، بنفحص 80 قطعة.</p></div>
+<div class="lang-en"><h1>How to Take Sample?</h1><p>1. Random<br>2. From beginning, middle, end<br>3. From all colors and sizes<br><br>Example: Lot 1200 pcs, inspect 80 pcs sample.</p></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>خطوات الفحص الصح</h1><div class="box">1. راجع اوردر العميل<br>2. طاولة نظيفة واضاءة كويسة<br>3. اسحب العينة عشوائي<br>4. افحص: خامة - مقاس - خياطة - مظهر - تغليف<br>5. سجل كل عيب اول باول<br>6. قرر: قبول / رفض<br>7. صور واكتب التقرير</div></div>
+<div class="lang-en"><h1>Inspection Steps</h1><div class="box">1. Check customer order<br>2. Clean table, good light<br>3. Take random sample<br>4. Check: Fabric - Size - Stitching - Appearance - Packing<br>5. Record every defect<br>6. Decide: Accept / Reject<br>7. Photo and report</div></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>ازاي تكتب العيب صح؟</h1><p>متكتبش: <span class="red">فيه مشكلة</span><br><br>اكتب: <span class="green">خياطة مفكوكة في الكتف اليمين - 3 سم - Major</span><br><br>القاعدة: <b>فين + ايه + قد ايه + نوعه</b></p></div>
+<div class="lang-en"><h1>How to Write Defect?</h1><p>Don't write: <span class="red">There is a problem</span><br><br>Write: <span class="green">Loose stitching right shoulder 3cm - Major</span><br><br>Rule: <b>Where + What + Size + Type</b></p></div>
+</div>
+
+<div class="slide">
+<div class="lang-ar"><h1>رسالة الختام 💪</h1><p>شكرا انك كملت للاخر. انت دلوقتي فاهم الجودة مش حافظها.<br><br><span class="green">احنا فريق واحد، هدفنا واحد: شغل نضيف يرفع راسنا قدام اي عميل.</span></p><div class="sign"><div>مع تحيات</div><b>حسن مجاهد</b><div>Hassan Megahed</div><div>مدير الجودة | Quality Manager</div><div>فريق AQL للجودة</div></div></div>
+<div class="lang-en"><h1>Final Message 💪</h1><p>Thank you for finishing. Now you understand Quality, not just memorize it.<br><br><span class="green">We are one team, one goal: Clean work that makes us proud in front of any customer.</span></p><div class="sign"><div>Best Regards</div><b>Hassan Megahed</b><div>حسن مجاهد</div><div>Quality Manager | مدير الجودة</div><div>AQL Quality Team</div></div></div>
+</div>
+
+<div style="margin-top:15px">
+<button class="prev nav" onclick="prev()">السابق / Prev</button>
+<button class="next nav" onclick="next()">التالي / Next</button>
+</div>
+<p style="font-size:13px;color:#94a3b8">AQL Quality Team | Hassan Megahed - Quality Manager</p>
 </div>
 <script>
-let s=[
-{
-t:"رسالة ليك قبل ما تبدأ ❤️",
-sub:"A Message For You",
-html:`<p><b>يا بطل الجودة،</b><br>انت مش مجرد مفتش واقف على طاولة.<br>انت اللي بتحمي اسم شركتك، وبتحمي العميل، وبتحمي شغل زمايلك.<br><br>أي قطعة بتعدي من تحت إيدك، عليها اسمك. خليها تعدي وانت رافع راسك.<br><br><span class="highlight">احنا هنا عشان نتعلم صح، مش عشان نغلّط حد. كلنا فريق واحد.</span></p><p class="en">You are not just an inspector. You are the protector of quality. Every piece you pass has your name on it. Learn well, work as one team.</p>`
-},
-{
-t:"يعني إيه جودة؟",
-sub:"What is Quality?",
-html:`<p><b>الجودة = إن المنتج يعمل اللي العميل متوقعه، كل مرة، من غير عيوب.</b></p><div class="box">✅ <b>مثال:</b> الجاكيت لازم مقاسه مظبوط، خياطته ثابتة، لونه ثابت، زراره مبيتقطعش، ومفيش فيه فتلة طالعة.<br>لو حاجة واحدة باظت، العميل هيقول: الشغل ده وحش.</div><p class="en">Quality = The product does what the customer expects, every time, without defects.</p>`
-},
-{
-t:"أركان الجودة الخمسة",
-sub:"5 Pillars of Quality",
-html:`<div class="box">1️⃣ <b>الخامة:</b> قماش، خيط، زرار، سوستة<br>2️⃣ <b>المقاس:</b> الطول والعرض والرقبة<br>3️⃣ <b>الخياطة:</b> مستقيمة وثابتة<br>4️⃣ <b>المظهر:</b> اللون والنظافة<br>5️⃣ <b>التغليف:</b> الكيس والكرتونة والتيكت</div><p>لو ركن واحد وقع، المنتج كله بيقع.</p><p class="en">Material - Measurement - Stitching - Appearance - Packing. If one fails, all fails.</p>`
-},
-{
-t:"يعني إيه AQL ؟",
-sub:"What is AQL?",
-html:`<p><b>AQL = Acceptable Quality Limit</b><br><b>حد الجودة المقبول</b></p><p>يعني: من كل 100 قطعة، مسموح بكام قطعة فيها عيب؟<br>مش بنفحص 100%، بنفحص عينة، والعينة بتحكم على الشحنة كلها.</p><div class="box">مثال: لو فحصنا 200 قطعة، ولقينا 10 فيهم عيوب صغيرة، هل نقبل ولا نرفض؟<br>الـ AQL هو اللي بيجاوب.</div><p class="en">AQL = Acceptable Quality Limit. We inspect a sample, and the sample decides for the whole lot.</p>`
-},
-{
-t:"ليه بنشتغل بـ AQL مش 100% ؟",
-sub:"Why AQL Not 100%?",
-html:`<p>عشان 100% فحص غالي، وبطيء، ومستحيل في 10,000 قطعة.<br><br><b>الـ AQL بيدينا:</b><br>✅ سرعة<br>✅ تكلفة أقل<br>✅ قرار عادل وموثق<br>✅ لغة واحدة بينا وبين العميل والمصنع</p><p class="en">100% inspection is slow and expensive. AQL gives speed, lower cost, and a fair documented decision.</p>`
-},
-{
-t:"أنواع العيوب - أهم درس",
-sub:"Types of Defects",
-html:`<table><tr><th>النوع</th><th>يعني إيه؟</th><th>مثال</th></tr><tr><td><span class="red">قاتل Critical</span></td><td>خطر على الإنسان</td><td>إبرة في الهدوم، زرار يتبلع، خامة سامة</td></tr><tr><td><span class="orange">كبير Major</span></td><td>العميل مش هيقبله</td><td>سوستة بايظة، خياطة مفكوكة، مقاس غلط</td></tr><tr><td>صغير Minor</td><td>ملحوظة بسيطة</td><td>فتلة صغيرة، بقعة خفيفة، كسرة في التغليف</td></tr></table><p class="en">Critical = Dangerous. Major = Customer will reject. Minor = Small note.</p>`
-},
-{
-t:"القاعدة الذهبية",
-sub:"Golden Rule",
-html:`<p style="text-align:center;font-size:22px"><span class="red">1 عيب قاتل = الشحنة كلها مرفوضة</span><br><br>مفيش تفاوض في القاتل.<br>حتى لو الشحنة 10,000 قطعة، وواحد بس فيه إبرة، بنوقف ونبلغ فورا.</p><p class="en">1 Critical Defect = Reject The Whole Lot. No negotiation.</p>`
-},
-{
-t:"يعني إيه AQL 2.5 ؟",
-sub:"What is AQL 2.5 ?",
-html:`<p><b>ده اللي بنشتغل بيه في أغلب شغلنا.</b><br><br>AQL 2.5 للعيوب الكبيرة Major يعني:<br>مسموح بـ 2.5% عيوب كبيرة في الشحنة.<br><br>يعني من كل 1000 قطعة، مسموح بـ 25 قطعة فيهم عيب كبير كحد أقصى.<br><br><span class="highlight">ده معيار متوازن: لا متساهل ولا متشدد.</span></p><p class="en">AQL 2.5 for Major = Max 2.5% major defects. From 1000 pcs, max 25 major defects allowed.</p>`
-},
-{
-t:"يعني إيه AQL 4.0 ؟",
-sub:"What is AQL 4.0 ?",
-html:`<p><b>AQL 4.0 للعيوب الصغيرة Minor</b><br><br>يعني مسموح بـ 4% عيوب صغيرة.<br>من كل 1000 قطعة، مسموح بـ 40 قطعة فيهم عيب صغير.<br><br>ليه بنتساهل هنا؟<br>عشان العيب الصغير مش بيخلي العميل يرجع المنتج، بس لازم نتابعه عشان ميكبرش.</p><p class="en">AQL 4.0 for Minor = Max 4% minor defects. From 1000 pcs, max 40 minor defects.</p>`
-},
-{
-t:"يعني إيه AQL 6.5 ؟",
-sub:"What is AQL 6.5 ?",
-html:`<p><b>AQL 6.5 بيستخدم في حاجات أقل حساسية، زي التغليف أو الإكسسوار البسيط.</b><br><br>يعني مسموح بـ 6.5%<br>من كل 1000 قطعة، مسموح بـ 65 قطعة.<br><br><span class="red">مهم:</span> عمرنا ما بنستخدم 6.5 للعيوب القاتلة أو الكبيرة. 6.5 للصغير بس.</p><p class="en">AQL 6.5 is for less sensitive items like packing. Never use it for Critical or Major.</p>`
-},
-{
-t:"جدولنا المعتمد في الشغل",
-sub:"Our Standard Table",
-html:`<table><tr><th>نوع العيب</th><th>AQL بتاعنا</th><th>معناه</th></tr><tr><td><span class="red">قاتل Critical</span></td><td>0</td><td>صفر - مرفوض فورا</td></tr><tr><td><span class="orange">كبير Major</span></td><td>2.5</td><td>مسموح 2.5%</td></tr><tr><td>صغير Minor</td><td>4.0</td><td>مسموح 4%</td></tr><tr><td>تغليف Packing</td><td>6.5</td><td>مسموح 6.5%</td></tr></table><p>احفظ الجدول ده، ده دستورنا في أي فحص.</p><p class="en">Save this table. This is our standard in every inspection.</p>`
-},
-{
-t:"ازاي نسحب العينة؟",
-sub:"How to Take Sample?",
-html:`<p><b>1. العينة لازم تكون عشوائية:</b> متاخدش من كرتونة واحدة بس.<br><b>2. خد من الأول والنص والآخر:</b> عشان تشوف الشغل كله.<br><b>3. خد من كل اللون والمقاس:</b> مش لون واحد بس.<br><br>مثال: شحنة 1200 قطعة، بنفحص 80 قطعة عينة.</p><p class="en">Sample must be random. Take from beginning, middle, end. From all colors and sizes.</p>`
-},
-{
-t:"خطوات الفحص الصح",
-sub:"Inspection Steps",
-html:`<div class="box">1️⃣ راجع أوردر العميل والمواصفة<br>2️⃣ جهز طاولة نظيفة وإضاءة كويسة<br>3️⃣ اسحب العينة عشوائي<br>4️⃣ افحص بالترتيب: خامة - مقاس - خياطة - مظهر - تغليف<br>5️⃣ سجل كل عيب أول بأول<br>6️⃣ قرر: قبول Accept / رفض Reject<br>7️⃣ صور العيوب واكتب التقرير</div><p class="en">Check order - Prepare table - Take sample - Inspect in order - Record - Decide - Report.</p>`
-},
-{
-t:"فحص الخامة",
-sub:"Material Inspection",
-html:`<p>✅ القماش ناعم ولا خشن؟<br>✅ اللون ثابت؟ اعمل اختبار فرك بسيط.<br>✅ فيه ريحة كيماويات؟<br>✅ الخيط قوي؟ شد الخيط شوية.<br>✅ الزرار والسستة شغالين؟ جربهم 3 مرات.</p><p class="en">Check fabric, color fastness, smell, thread strength, button and zipper 3 times.</p>`
-},
-{
-t:"فحص المقاس",
-sub:"Measurement Check",
-html:`<p>قيس بالمازورة، مش بعينك.<br><br>✅ طول القطعة<br>✅ عرض الصدر<br>✅ طول الكم<br>✅ فتحة الرقبة<br><br>السماح في المقاس عادة +/- 1 سم، لو أكتر يبقى عيب كبير Major.</p><p class="en">Measure with tape, not by eye. Tolerance usually +/- 1cm. More = Major defect.</p>`
-},
-{
-t:"فحص الخياطة",
-sub:"Stitching Check",
-html:`<p>✅ الغرزة مستقيمة؟<br>✅ عدد الغرز ثابت؟<br>✅ مفيش خيط طالع؟<br>✅ شد مكان الخياطة، بتتقطع ولا ثابتة؟<br><br>الخياطة المفكوكة = Major على طول.</p><p class="en">Straight stitch? Stable stitch count? No loose thread? Pull test. Loose stitching = Major.</p>`
-},
-{
-t:"فحص المظهر واللون",
-sub:"Appearance & Color",
-html:`<p>✅ حط القطعتين جنب بعض، اللون واحد؟<br>✅ فيه بقعة؟<br>✅ فيه فتلة أو وبرة؟<br>✅ الطباعة ثابتة ومظبوطة مكانها؟<br><br>فرق اللون الواضح بين الفردتين = Major</p><p class="en">Put 2 pcs side by side. Same color? Stain? Loose thread? Print stable?</p>`
-},
-{
-t:"فحص التغليف",
-sub:"Packing Check",
-html:`<p>✅ الكيس نضيف ومقفول؟<br>✅ التيكت فيه المقاس واللون واسم العميل؟<br>✅ الكرتونة قوية ومكتوب عليها صح؟<br>✅ عدد القطع في الكرتونة مظبوط؟</p><p class="en">Clean bag? Correct label? Strong carton? Correct quantity?</p>`
-},
-{
-t:"ازاي تكتب العيب صح؟",
-sub:"How to Write Defect?",
-html:`<p>متكتبش: <span class="red">"فيه مشكلة"</span><br><br>اكتب: <span class="highlight">"خياطة مفكوكة في الكتف اليمين - 3 سم - Major"</span><br><br>القاعدة: <b>فين + إيه + قد إيه + نوعه</b><br>المكان + الوصف + الحجم + Critical / Major / Minor</p><p class="en">Don't write 'problem'. Write: Where + What + Size + Type. Example: Loose stitching right shoulder 3cm - Major.</p>`
-},
-{
-t:"قرار القبول والرفض",
-sub:"Accept / Reject",
-html:`<p>بعد ما تخلص العينة، عد العيوب:<br><br>✅ لو العيوب القاتلة = 0، والكبيرة أقل من المسموح، والصغيرة أقل من المسموح = <span class="highlight">مقبول Accept</span><br><br>❌ لو أي واحد زاد عن المسموح = <span class="red">مرفوض Reject</span>، ونعمل إعادة فحص بعد الإصلاح.</p><p class="en">If defects are within AQL = Accept. If any exceeds = Reject and re-inspect after repair.</p>`
-},
-{
-t:"الفحص الأول والثاني والثالث",
-sub:"1st, 2nd, 3rd Inspection",
-html:`<p><b>الفحص الأول 1st:</b> أول مرة نفحص الشحنة.<br><b>الفحص الثاني 2nd:</b> بعد ما المصنع يصلح العيوب، بنرجع نفحص تاني.<br><b>الفحص الثالث 3rd:</b> لو لسه فيه مشاكل، بنفحص تالت مرة، وده معناه المصنع عنده مشكلة في الجودة.</p><p class="en">1st = First time. 2nd = After repair. 3rd = Still problems, factory has quality issue.</p>`
-},
-{
-t:"أخطاء المفتش الشاطر بيتجنبها",
-sub:"Inspector Mistakes to Avoid",
-html:`<p>❌ تفحص وانت مستعجل<br>❌ تاخد العينة من كرتونة واحدة<br>❌ تجامل المصنع عشان صاحبك<br>❌ تكتب التقرير من دماغك بعد ما تروح<br>❌ تنسى تصور العيب<br><br><span class="highlight">المفتش الأمين أغلى من أي شحنة.</span></p><p class="en">Don't rush, don't take sample from one carton, don't favor factory, don't write report later, don't forget photos.</p>`
-},
-{
-t:"دور الإنتاج مع الجودة",
-sub:"Production + Quality",
-html:`<p><b>يا جماعة الإنتاج، انتوا شركاؤنا مش خصومنا.</b><br><br>احنا مش جايين نغلّطكم، احنا جايين نمنع العيب قبل ما يكبر.<br><br>لو المفتش قالك فيه خياطة مفكوكة، صلحها من أول قطعة، متستناش لحد ما تبقى 500 قطعة.<br><br><span class="highlight">الجودة بتبدأ من الماكينة، مش من طاولة الفحص.</span></p><p class="en">Production, you are our partners. Quality starts at the machine, not at the inspection table.</p>`
-},
-{
-t:"مصطلحات لازم تحفظها",
-sub:"Must Know Terms",
-html:`<div class="box"><b>QC:</b> مراقبة الجودة - Quality Control<br><b>QA:</b> توكيد الجودة - Quality Assurance<br><b>AQL:</b> حد الجودة المقبول<br><b>Defect:</b> عيب<br><b>Sample:</b> عينة<br><b>Lot:</b> الشحنة / اللوت<br><b>Inline:</b> فحص أثناء الإنتاج<br><b>Final:</b> فحص نهائي<br><b>Re-inspection:</b> إعادة فحص<br><b>Pass / Fail:</b> ناجح / راسب</div><p class="en">QC, QA, AQL, Defect, Sample, Lot, Inline, Final, Re-inspection, Pass/Fail</p>`
-},
-{
-t:"رسالة الختام من فريق AQL 💪",
-sub:"Final Message From AQL Team",
-html:`<p><b>شكرا إنك كملت للآخر.</b><br><br>انت دلوقتي فاهم الجودة مش حافظها.<br>فاهم يعني إيه AQL 2.5 و 4 و 6.5، وفاهم يعني إيه عيب قاتل وكبير وصغير.<br><br>من النهاردة، أي قطعة هتعدي من إيدك هتعدي بضمير.<br><br><span class="highlight">احنا فريق واحد، هدفنا واحد: شغل نضيف يرفع راسنا قدام أي عميل في أي دولة.</span><br><br>لو شفت عيب، متسكتش. لو شفت حاجة صح، شجع زميلك.<br><br>❤️ <b>فريق AQL بيقولك: انت قدها، وانت قد الثقة دي.</b></p><p class="en">Thank you for finishing. You now understand Quality. From today, every piece passes with conscience. We are one team, one goal: Clean work that makes us proud. AQL Team says: You can do it.</p>`
-}
-];
-let i=0;
-function render(){
-document.getElementById('num').innerText=(i+1)+" / "+s.length;
-document.getElementById('content').innerHTML=`<span class="badge">تدريب الجودة الشامل</span><h1>${s[i].t}</h1><h2>${s[i].sub}</h2>${s[i].html}`;
-window.scrollTo(0,0);
-}
-function next(){if(i<s.length-1){i++;render();}}
-function prev(){if(i>0){i--;render();}}
-function go(n){i=n;render();}
-render();
+let slides=document.querySelectorAll('.slide');let i=0;
+function show(){slides.forEach((s,idx)=>{s.classList.toggle('active',idx===i)});document.getElementById('num').innerText=(i+1)+' / '+slides.length;}
+function next(){if(i<slides.length-1){i++;show();}}
+function prev(){if(i>0){i--;show();}}
+function toggleLang(){document.body.classList.toggle('en');document.documentElement.dir=document.body.classList.contains('en')?'ltr':'rtl';}
+function toggleTheme(){document.body.classList.toggle('light');}
+show();
 </script>
 </body>
 </html>
