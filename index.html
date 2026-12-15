@@ -3,106 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AQL - المرجع الشامل | Hassan Megahed</title>
+<title>افتح الباب - فريق الجودة والإنتاج</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--text:#fff;--sub:#cbd5e1;--box:#0f172a}
-body.light{--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--sub:#475569;--box:#f8fafc}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial;transition:0.3s}
-.top{max-width:650px;margin:10px auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.top button{padding:10px 18px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;background:#facc15;color:#000;font-size:15px}
-.card{max-width:650px;margin:10px auto;background:var(--card);color:var(--text);padding:25px;border-radius:22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
-h1{color:#facc15;font-size:26px;line-height:1.5}
-h2{color:#38bdf8;font-size:17px}
-p{font-size:19px;line-height:1.9;text-align:right}
-.box{background:var(--box);border:1px solid #64748b;padding:14px;border-radius:12px;text-align:right;margin:10px 0;line-height:1.8}
-button.nav{padding:14px 28px;border:none;border-radius:12px;font-size:18px;margin:5px;font-weight:bold;cursor:pointer}
-.next{background:#22c55e;color:#fff}
-.prev{background:#475569;color:#fff}
-.slide{display:none}
-.slide.active{display:block}
-.red{color:#ef4444;font-weight:bold}
-.green{color:#22c55e;font-weight:bold}
-.sign{border:2px dashed #facc15;padding:18px;border-radius:15px;margin-top:15px}
-.sign b{font-size:24px;color:#facc15}
-.lang-en{display:none}
-body.en .lang-ar{display:none}
-body.en .lang-en{display:block}
-body.en{direction:ltr}
-body.en p, body.en .box{text-align:left}
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;background:#111;color:#fff;text-align:center}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.hidden{display:none}
+.door-wrap{width:280px;height:420px;position:relative;perspective:1200px;margin:20px auto}
+.door{position:absolute;inset:0;display:flex;overflow:hidden;border:6px solid #8b5a2b;background:#000;border-radius:8px}
+.panel{width:50%;height:100%;background:linear-gradient(#7a4a21,#4a2c12);transition:transform 1.2s ease;position:relative;border:2px solid #2b1a08}
+.panel.left{transform-origin:right center}
+.panel.right{transform-origin:left center}
+.open .panel.left{transform:rotateY(-105deg)}
+.open .panel.right{transform:rotateY(105deg)}
+.handle{position:absolute;top:50%;width:18px;height:18px;background:gold;border-radius:50%;z-index:2}
+.left .handle{left:8px}.right .handle{right:8px}
+.light{position:absolute;inset:0;background:radial-gradient(circle,#fff8c9,#ffd75e);opacity:0;transition:1s;display:flex;align-items:center;justify-content:center;color:#111;font-weight:bold;padding:20px}
+.open .light{opacity:1}
+button{background:#ffd75e;border:0;padding:14px 28px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;margin:10px}
+button.secondary{background:#fff}
+.content{max-width:800px;margin:auto;text-align:right;background:#fff;color:#222;padding:20px;border-radius:16px}
+.content h2{color:#8b5a2b}
+.card{background:#fff8e6;border:1px solid #eee;padding:14px;border-radius:12px;margin:10px 0}
 </style>
 </head>
 <body>
-<div class="top">
-<button onclick="toggleLang()">عربي / English</button>
-<button onclick="toggleTheme()">☀️ فاتح / داكن 🌙</button>
-</div>
-<div class="card">
-<div id="num" style="color:#facc15;font-weight:bold"></div>
 
-<div class="slide active">
-<div class="lang-ar"><h1>رسالة ليك قبل ما تبدأ ❤️</h1><h2>A Message For You</h2><p>يا بطل الجودة، انت مش مجرد مفتش واقف على طاولة. انت اللي بتحمي اسم شركتك وبتحمي العميل.<br><br><span class="green">احنا هنا عشان نتعلم صح، مش عشان نغلط حد. كلنا فريق واحد.</span></p></div>
-<div class="lang-en"><h1>A Message For You ❤️</h1><h2>رسالة ليك قبل ما تبدأ</h2><p style="text-align:left">You are not just an inspector. You are the protector of quality and the protector of the customer.<br><br><span class="green">We are here to learn correctly, not to blame anyone. We are one team.</span></p></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>يعني ايه جودة؟</h1><p><b>الجودة = المنتج يعمل اللي العميل متوقعه، كل مرة، من غير عيوب.</b></p><div class="box">مثال: الجاكيت لازم مقاسه مظبوط، خياطته ثابتة، لونه ثابت، زراره مبيتقطعش.</div></div>
-<div class="lang-en"><h1>What is Quality?</h1><p><b>Quality = Product does what customer expects, every time, without defects.</b></p><div class="box">Example: Jacket must have correct size, strong stitching, stable color, button not breaking.</div></div>
+<!-- الشاشة 1 : الباب مقفول -->
+<div id="startScreen" class="screen">
+  <h1>احنا واقفين قدام باب...</h1>
+  <p>وراه سمعة المصنع كله</p>
+  <div class="door-wrap"><div class="door" id="door">
+    <div class="light">أهلاً بيكم<br>انتوا دلوقتي جوه</div>
+    <div class="panel left"><div class="handle"></div></div>
+    <div class="panel right"><div class="handle"></div></div>
+  </div></div>
+  <p>الإنتاج بيبني، والجودة بتتأكد، واحنا الاتنين فريق واحد</p>
+  <button onclick="openDoor()">افتح الباب</button>
 </div>
 
-<div class="slide">
-<div class="lang-ar"><h1>يعني ايه AQL ؟</h1><p><b>AQL = Acceptable Quality Limit = حد الجودة المقبول</b><br><br>مش بنفحص 100%، بنفحص عينة، والعينة بتحكم على الشحنة كلها.</p></div>
-<div class="lang-en"><h1>What is AQL?</h1><p><b>AQL = Acceptable Quality Limit</b><br><br>We don't inspect 100%. We inspect a sample, and the sample decides for the whole lot.</p></div>
+<!-- الشاشة 2 : المحتوى -->
+<div id="mainScreen" class="screen hidden" style="background:#f5f0e6;color:#222;justify-content:flex-start">
+  <h1 style="color:#111">يلا نفتح الباب مع بعض</h1>
+  <div class="content">
+    <div class="card"><h2>1. يعني إيه فحص نهائي؟</h2><p>فحص آخر مرحلة قبل ما الشحنة تطلع للعميل. لو عدت، بتتشحن. لو سقطت، بتتوقف.</p></div>
+    <div class="card"><h2>2. خطوات الفحص</h2><p>1. خد العينة من كل الكراتين - 2. افحص تحت إضاءة كويسة - 3. عد العيوب - 4. طبق الجدول - 5. اكتب التقرير</p></div>
+    <div class="card"><h2>3. جدول AQL 2.5</h2><p>مثال: شحنة 1200 قطعة، العينة 80 قطعة، القبول لحد 5 عيوب، الرفض من 6 عيوب.</p></div>
+    <div class="card"><h2>4. سؤالين مشرف الإنتاج</h2>
+      <p><b>السؤال الأول:</b> فحصت 80 وطلع 7 عيوب، ليه رفضت الطلبية؟<br><b>الرد:</b> عشان القبول 5 والرفض 6، و7 عدت الرفض. زي الشوربة، معلقة واحدة بتحكم على الحلة كلها.</p>
+      <p><b>السؤال التاني:</b> ليه بتحكم على 1200 من 80 بس؟<br><b>الرد:</b> عشان الـ 80 متاخدين من كل الكراتين. زي تحليل الدم، سرنجة صغيرة بتحكم على الجسم كله.</p>
+    </div>
+    <div class="card"><h2>5. المصطلحات</h2><p>Critical: عيب خطير مينفعش يعدي - Major: عيب واضح بيأثر على القطعة - Minor: عيب بسيط - Sample: العينة - Accept: مقبول - Reject: مرفوض - Re-inspection: إعادة فحص</p></div>
+    <div class="card"><h2>6. قاعدة العيب المتكرر</h2><p>لو لقيت 5 عيوب نفس العيب بالظبط، الشحنة مرفوضة حتى لو الجدول بيقول مقبولة. ده مش صدفة، ده عيب في الإنتاج نفسه.</p></div>
+    <div class="card"><h2>7. بعد ما ترفض تعمل إيه؟</h2><p>صور العيب، اكتب التقرير كامل، قرارك مش شخصي، الجدول هو اللي بيقرر. دورك ينتهي عند التقرير.</p></div>
+    <div class="card"><h2>8. المفتش الشاطر بيتجنب 10 حاجات</h2><p>1. ميفحصش من كرتونة واحدة - 2. ميفحصش من غير إضاءة - 3. ميعديش عيب عشان صاحبه - 4. ميخبيش عيب - 5. ميعتمدش على ذاكرته - 6. ميفحصش وهو مستعجل - 7. ميحكمش من قطعة واحدة - 8. ميقولش مقبول من غير ما يعد - 9. ميتصورش العميل مش هياخد باله - 10. ميتخانقش ولا يتعصب</p></div>
+    <div class="card"><h2>9. الخلاصة</h2><p>المفتش الشاطر: بيفحص العينة صح، بيعد العيوب صح، بيطبق الجدول صح، بيكتب التقرير صح.</p></div>
+    <div style="text-align:center">
+      <h2>خلصنا يا فريق...</h2>
+      <p>الإنتاج بنى صح، والجودة اتأكدت صح، والعميل هيبقى مبسوط.<br>يلا نقفل الباب، ونبدأ شغل بجد.</p>
+      <button onclick="closeDoor()">اقفل الباب</button>
+    </div>
+  </div>
 </div>
 
-<div class="slide">
-<div class="lang-ar"><h1>انواع العيوب</h1><div class="box"><span class="red">قاتل Critical:</span> خطر على الانسان - ابرة، خامة سامة<br><br><b>كبير Major:</b> العميل مش هيقبله - سوستة بايظة، خياطة مفكوكة<br><br><b>صغير Minor:</b> ملحوظة بسيطة - فتلة، بقعة خفيفة</div></div>
-<div class="lang-en"><h1>Types of Defects</h1><div class="box"><span class="red">Critical:</span> Dangerous - Needle, toxic material<br><br><b>Major:</b> Customer will reject - Broken zipper, loose stitching<br><br><b>Minor:</b> Small note - Loose thread, light stain</div></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>القاعدة الذهبية</h1><p style="text-align:center;font-size:22px"><span class="red">1 عيب قاتل = الشحنة كلها مرفوضة</span><br><br>مفيش تفاوض في القاتل.</p></div>
-<div class="lang-en"><h1>Golden Rule</h1><p style="text-align:center;font-size:22px"><span class="red">1 Critical Defect = Reject Whole Lot</span><br><br>No negotiation on Critical.</p></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>جدولنا المعتمد</h1><div class="box"><span class="red">قاتل Critical = 0</span> - صفر<br><b>كبير Major = 2.5</b> - مسموح 2.5%<br><b>صغير Minor = 4.0</b> - مسموح 4%<br><b>تغليف Packing = 6.5</b> - مسموح 6.5%</div><p>احفظ الجدول ده، ده دستورنا في اي فحص.</p></div>
-<div class="lang-en"><h1>Our Standard Table</h1><div class="box"><span class="red">Critical = 0</span> - Zero<br><b>Major = 2.5</b> - 2.5% allowed<br><b>Minor = 4.0</b> - 4% allowed<br><b>Packing = 6.5</b> - 6.5% allowed</div><p>This table is our rule in every inspection.</p></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>ازاي نسحب العينة؟</h1><p>1. عشوائية<br>2. من الاول والنص والاخر<br>3. من كل اللون والمقاس<br><br>مثال: شحنة 1200 قطعة، بنفحص 80 قطعة.</p></div>
-<div class="lang-en"><h1>How to Take Sample?</h1><p>1. Random<br>2. From beginning, middle, end<br>3. From all colors and sizes<br><br>Example: Lot 1200 pcs, inspect 80 pcs sample.</p></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>خطوات الفحص الصح</h1><div class="box">1. راجع اوردر العميل<br>2. طاولة نظيفة واضاءة كويسة<br>3. اسحب العينة عشوائي<br>4. افحص: خامة - مقاس - خياطة - مظهر - تغليف<br>5. سجل كل عيب اول باول<br>6. قرر: قبول / رفض<br>7. صور واكتب التقرير</div></div>
-<div class="lang-en"><h1>Inspection Steps</h1><div class="box">1. Check customer order<br>2. Clean table, good light<br>3. Take random sample<br>4. Check: Fabric - Size - Stitching - Appearance - Packing<br>5. Record every defect<br>6. Decide: Accept / Reject<br>7. Photo and report</div></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>ازاي تكتب العيب صح؟</h1><p>متكتبش: <span class="red">فيه مشكلة</span><br><br>اكتب: <span class="green">خياطة مفكوكة في الكتف اليمين - 3 سم - Major</span><br><br>القاعدة: <b>فين + ايه + قد ايه + نوعه</b></p></div>
-<div class="lang-en"><h1>How to Write Defect?</h1><p>Don't write: <span class="red">There is a problem</span><br><br>Write: <span class="green">Loose stitching right shoulder 3cm - Major</span><br><br>Rule: <b>Where + What + Size + Type</b></p></div>
-</div>
-
-<div class="slide">
-<div class="lang-ar"><h1>رسالة الختام 💪</h1><p>شكرا انك كملت للاخر. انت دلوقتي فاهم الجودة مش حافظها.<br><br><span class="green">احنا فريق واحد، هدفنا واحد: شغل نضيف يرفع راسنا قدام اي عميل.</span></p><div class="sign"><div>مع تحيات</div><b>حسن مجاهد</b><div>Hassan Megahed</div><div>مدير الجودة | Quality Manager</div><div>فريق AQL للجودة</div></div></div>
-<div class="lang-en"><h1>Final Message 💪</h1><p>Thank you for finishing. Now you understand Quality, not just memorize it.<br><br><span class="green">We are one team, one goal: Clean work that makes us proud in front of any customer.</span></p><div class="sign"><div>Best Regards</div><b>Hassan Megahed</b><div>حسن مجاهد</div><div>Quality Manager | مدير الجودة</div><div>AQL Quality Team</div></div></div>
-</div>
-
-<div style="margin-top:15px">
-<button class="prev nav" onclick="prev()">السابق / Prev</button>
-<button class="next nav" onclick="next()">التالي / Next</button>
-</div>
-<p style="font-size:13px;color:#94a3b8">AQL Quality Team | Hassan Megahed - Quality Manager</p>
-</div>
 <script>
-let slides=document.querySelectorAll('.slide');let i=0;
-function show(){slides.forEach((s,idx)=>{s.classList.toggle('active',idx===i)});document.getElementById('num').innerText=(i+1)+' / '+slides.length;}
-function next(){if(i<slides.length-1){i++;show();}}
-function prev(){if(i>0){i--;show();}}
-function toggleLang(){document.body.classList.toggle('en');document.documentElement.dir=document.body.classList.contains('en')?'ltr':'rtl';}
-function toggleTheme(){document.body.classList.toggle('light');}
-show();
+function openDoor(){
+  document.getElementById('door').classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('mainScreen').classList.remove('hidden');
+    window.scrollTo(0,0);
+  },1300);
+}
+function closeDoor(){
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('door').classList.remove('open');
+  window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
