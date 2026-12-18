@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="A meal on a plate">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#e7eef8"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18345c"/><stop offset="1" stop-color="#315987"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d99b"/><stop offset="1" stop-color="#c59b4e"/></linearGradient>
+</defs>
+<rect width="900" height="520" rx="28" fill="url(#bg)"/>
+
+<ellipse cx="450" cy="420" rx="270" ry="38" fill="#cdd8e7"/>
+<circle cx="450" cy="255" r="190" fill="#fff" stroke="#c5d1e0" stroke-width="18"/>
+<circle cx="450" cy="255" r="145" fill="#e8f0e2" stroke="#d3dfd0" stroke-width="8"/>
+<path d="M330 250 Q360 150 460 180 Q550 145 580 245 Q550 350 430 340 Q340 335 330 250" fill="#d8a45b"/>
+<g fill="#6b9b59"><ellipse cx="390" cy="225" rx="34" ry="18" transform="rotate(-25 390 225)"/><ellipse cx="505" cy="285" rx="38" ry="20" transform="rotate(25 505 285)"/><ellipse cx="470" cy="215" rx="28" ry="14"/></g>
+<g fill="#d95f4e"><circle cx="420" cy="275" r="20"/><circle cx="520" cy="230" r="16"/></g>
+<path d="M190 120 L190 350 M165 120 L165 215 M180 120 L180 215 M205 120 L205 215" stroke="#9aaabd" stroke-width="12" stroke-linecap="round"/>
+<path d="M700 110 Q740 220 700 350" fill="none" stroke="#9aaabd" stroke-width="14" stroke-linecap="round"/>
+<path d="M680 110 L720 110" stroke="#9aaabd" stroke-width="14" stroke-linecap="round"/>
+<g fill="#18345c"><circle cx="450" cy="80" r="12"/><path d="M430 100h40l-8 28h-24z"/></g>
+
+</svg>

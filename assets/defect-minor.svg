@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Minor loose thread defect">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#e7eef8"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18345c"/><stop offset="1" stop-color="#315987"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d99b"/><stop offset="1" stop-color="#c59b4e"/></linearGradient>
+</defs>
+<rect width="900" height="520" rx="28" fill="url(#bg)"/>
+
+<path d="M250 100h400l70 90-60 65v155H240V255l-60-65z" fill="#315987" stroke="#18345c" stroke-width="10"/>
+<path d="M450 105v280" stroke="#e9f0f7" stroke-width="7"/>
+<path d="M450 260q60 40 90 10t55 25" fill="none" stroke="#f3d58e" stroke-width="8" stroke-linecap="round"/>
+<path d="M595 295q20 35 55 30" fill="none" stroke="#f3d58e" stroke-width="6" stroke-linecap="round"/>
+<circle cx="650" cy="125" r="54" fill="#fff" stroke="#c59b4e" stroke-width="9"/>
+<path d="M630 125h40" stroke="#c59b4e" stroke-width="10" stroke-linecap="round"/>
+
+</svg>

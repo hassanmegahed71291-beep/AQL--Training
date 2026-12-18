@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101d35"><meta name="description" content="Understanding AQL — Quality is everyone's responsibility.">
+  <title>Understanding AQL | Alpha Omega Egypt</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Understanding AQL home"><span class="brand-mark"><span class="brand-a">A</span><span class="brand-check">✓</span></span><span><b>UNDERSTANDING AQL</b><small>ALPHA OMEGA EGYPT</small></span></a>
+      <div class="side-caption" data-i18n="learningPath">مسار التوعية</div>
+      <nav id="lessonNav" class="lesson-nav" aria-label="Lessons"></nav>
+      <div class="sidebar-bottom"><div class="mini-team"><span class="mini-icon">✦</span><div><b data-i18n="oneTeam">فريق واحد</b><small data-i18n="oneGoal">هدف واحد: جودة أفضل</small></div></div><div class="side-foot">QUALITY • TEAMWORK • TRUST</div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="crumb"><span data-i18n="platform">منصة التوعية الداخلية</span><i> / </i><b id="crumbCurrent" data-i18n="welcome">مرحباً بكم</b></div><div class="top-actions"><button class="top-btn" id="langBtn" aria-label="Change language">EN <span>文</span></button><button class="icon-btn theme-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button></div></header>
+      <section class="content-wrap">
+        <section id="homeView" class="home-view">
+          <div class="hero-card">
+            <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span><span data-i18n="welcomeEyebrow">معاً نفهم الجودة بشكل أفضل</span></div><h1 data-i18n="heroTitle">الجودة مسؤولية<br><em>الجميع.</em></h1><p data-i18n="heroText">رحلة قصيرة تجمعنا على فهم واحد: كل دور مهم، وكل خطوة تصنع فرقاً.</p><div class="hero-actions"><button class="primary-btn" id="startBtn"><span data-i18n="startJourney">ابدأ رحلتك</span><span class="arrow">←</span></button><span class="duration"><span>◷</span><span data-i18n="journeyTime">13 درساً قصيراً • 2–3 دقائق لكل درس</span></span></div></div>
+            <div class="hero-visual"><img src="assets/example-team.jpg" alt="Team members working together in a garment factory"><div class="image-tag"><span class="tag-check">✓</span><span><b data-i18n="teamFirst">فريق واحد</b><small data-i18n="sharedPurpose">هدف مشترك</small></span></div></div>
+            <div class="hero-watermark">AQL</div>
+          </div>
+          <div class="welcome-strip"><div class="welcome-symbol">✧</div><div><b data-i18n="welcomeNoteTitle">أهلاً بك في رحلتنا</b><p data-i18n="welcomeNote">إحنا مش هنا علشان نلوم حد. إحنا هنا علشان نفهم بعض، ونقدّر مجهود بعض، ونعرف إزاي ننجح كفريق واحد.</p></div></div>
+          <div class="section-heading"><div><span class="section-kicker" data-i18n="yourJourney">رحلتك</span><h2 data-i18n="exploreLessons">اكتشف الدروس</h2></div><span class="lesson-count" id="lessonCount">13 LESSONS</span></div>
+          <div class="progress-card"><div class="progress-top"><div><b data-i18n="yourProgress">تقدمك في الرحلة</b><small id="progressLabel">0 من 13 درس مكتمل</small></div><strong id="progressPercent">0%</strong></div><div class="progress-track"><span id="progressFill"></span></div></div>
+          <div class="lesson-grid" id="lessonGrid"></div>
+          <footer class="home-footer"><span>ALPHA OMEGA EGYPT</span><span data-i18n="footerMotto">معاً نصنع الجودة، ومعاً نحافظ عليها.</span></footer>
+        </section>
+        <section id="lessonView" class="lesson-view hidden">
+          <button class="back-link" id="backHome"><span>←</span><span data-i18n="backToJourney">العودة إلى الرحلة</span></button>
+          <div class="lesson-head"><div><div class="lesson-meta"><span class="lesson-number" id="lessonNumber">LESSON 01</span><span class="meta-dot"></span><span data-i18n="shortRead">قراءة قصيرة</span><span class="meta-dot"></span><span>2–3 MIN</span></div><h1 id="lessonTitle"></h1><p id="lessonIntro" class="lesson-intro"></p></div><div class="lesson-head-icon" id="lessonIcon">✦</div></div>
+          <div class="lesson-feature" id="lessonFeature"><div class="feature-line"></div><div class="feature-content"><span class="feature-label" data-i18n="keyThought">الفكرة الرئيسية</span><h2 id="lessonStatement"></h2></div></div>
+          <div class="lesson-body"><article class="lesson-article"><div id="lessonParagraphs"></div><div class="example-card" id="exampleCard"><img class="example-image" id="exampleImage" src="assets/example-meal.jpg" alt="Illustration"><div class="example-copy"><span class="example-label" data-i18n="realLifeExample">مثال من الحياة</span><h3 id="exampleTitle"></h3><p id="exampleText"></p></div></div><div id="lessonExtra" class="lesson-extra hidden"></div><div class="reflection-card"><span class="reflection-icon">◎</span><div><b data-i18n="thinkTogether">خلينا نفكر مع بعض</b><p id="reflectionText"></p></div></div></article><aside class="lesson-aside"><div class="aside-card"><span class="aside-icon">✓</span><b data-i18n="remember">خلّي دي في بالك</b><p id="rememberText"></p></div><div class="aside-quote"><span>“</span><p data-i18n="qualityQuote">الجودة مش مسؤولية شخص واحد، لكنها نتيجة اهتمام كل واحد بدوره.</p></div></aside></div>
+          <div class="lesson-bottom"><button class="secondary-btn" id="prevBtn">← <span data-i18n="previous">السابق</span></button><div class="bottom-progress"><span id="bottomStep">01 / 13</span><div class="progress-track"><span id="bottomFill"></span></div></div><button class="primary-btn" id="nextBtn"><span data-i18n="completeNext">أكمل الدرس التالي</span><span class="arrow">←</span></button></div>
+        </section>
+        <section id="finishView" class="finish-view hidden"><div class="finish-glow"></div><div class="finish-badge">✦</div><span class="section-kicker" data-i18n="journeyComplete">اكتملت الرحلة</span><h1 data-i18n="finishTitle">شكراً لأنك<br><em>جزء من الفريق.</em></h1><p data-i18n="finishText">كل خطوة فهم، وكل تعاون، وكل مجهود صادق بيقربنا من هدفنا المشترك.</p><div class="finish-motto" data-i18n="finishMotto">معاً نصنع الجودة، ومعاً نحافظ عليها.</div><button class="primary-btn" id="restartBtn"><span data-i18n="reviewJourney">راجع الرحلة مرة أخرى</span><span class="arrow">↻</span></button><div class="finish-en">TOGETHER, WE CREATE QUALITY. TOGETHER, WE PROTECT IT.</div></section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
